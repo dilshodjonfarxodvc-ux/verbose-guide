@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz"></html>
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: aliceblue;
+            margin-left: 40%;
+        }
+
+        .card {
+            width: 350px;
+            height: 190px;
+            display: grid;
+            background: bisque;
+            border-radius: 10px;
+        }
+        .card2 {
+            width: 350px;
+            height: 190px;
+            display: grid;
+            background: bisque;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        .card3 {
+            width: 350px;
+            height: 190px;
+            display: grid;
+            background: bisque;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #888;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #888;
+        }
+
+        button {
+            background: #3a7afe;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #javob,#javob,#javob2 {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h3>masofani kiriting:</h3>
+
+        <input type="number" id="km">
+        <button onclick="bus()">Hisoblash</button>
+
+        <div id="javob1"></div>
+    </div>
+
+
+    <div class="card2">
+        <h3>Chipta Narxi</h3>
+
+        <input type="number" id="yosh" placeholder="Yoshingizni kiriting">
+        <input type="time" id="vaqt">
+        <button onclick="kino()">Hisoblash</button>
+
+        <div id="javob2"></div>
+    </div>
+    <div class="card3">
+    <h3>Talabalar Bahos</h3>
+
+    <input type="number" id="exam" >
+    <input type="number" id="hw" >
+    <input type="number" id="project">
+
+    <button onclick="hisobla()">Hisoblash</button>
+
+    <div id="javob"></div>
+</div>
+    <script>
+        function bus() {
+            let km = Number(parseInt(document.getElementById("km").value));
+            let narx = 0;
+
+            if (km <= 10) {
+                narx = 2000;
+            }
+            else if (km > 10 && km <= 30) {
+                narx = 2000 + (km - 10) * 150;
+            }
+            else if (km > 30) {
+                narx = 2000 + (20 * 150) + (km - 30) * 100;
+            }
+
+            document.getElementById("javob1").innerHTML =
+                "Chipta narxi: " + narx + " so'm";
+        }
+
+        function kino() {
+            let yosh = Number(document.getElementById("yosh").value);
+            let vaqt = document.getElementById("vaqt").value;
+
+            let price = 0;
+
+            if (yosh < 10) {
+                price = 5000;
+            } else if (yosh >= 10 && yosh <= 18) {
+                price = 8000;
+            } else {
+                price = 12000;
+            }
+
+            if (vaqt >= "18:00") {
+                price += 2000;
+            }
+
+            document.getElementById("javob2").innerHTML =
+                "Chipta narxi: " + price + " so'm";
+        }
+
+        function yow() {
+            let age = Number(prompt("Yoshingizni kiriting:"));
+            
+            if (age > 1 && age < 10) {
+                alert("salom kichkintoy");
+            } else if (age >= 10 && age < 18) {
+                alert("salom mehmon");
+            } else if (age >= 18 && age < 50) {
+                alert("salom amaki");
+            } else if (age >= 50 && age < 100) {
+                alert("salom Bobo");
+            } else if (age >= 100) {
+                alert(" buncha yosh yashalmaydi");
+            }
+        }
+        yow();
+
+    function hisobla() {
+    let exam = Number(document.getElementById("exam").value);
+    let hw = Number(document.getElementById("hw").value);
+    let project = Number(document.getElementById("project").value);
+
+    let baho = (exam * 0.5) + (hw * 0.2) + (project * 0.3);
+
+    let grade = "";
+
+    if (baho >= 90) grade = "A";
+    else if (baho >= 80) grade = "B";
+    else if (baho >= 70) grade = "C";
+    else if (baho >= 60) grade = "D";
+    else grade = "F";
+
+    document.getElementById("javob").innerHTML =
+    "ballar: " + baho.toFixed(1) + "<br> Baho: " + grade;
+    }
+    </script>
+
+</body>
+
+</html>
